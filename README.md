@@ -1,2 +1,8 @@
-# reimagined-octo-disco
-Bigo
+# Jake & Ethan's AutoBingo — free multiplayer demo
+1. Create a Supabase project using sydaboyz@gmail.com. In SQL Editor run setup.sql once in a fresh project.
+2. In Authentication enable anonymous sign-ins and email magic links. Set Site URL and allowed redirect URL to your actual Vercel URL. Enable CAPTCHA/rate limits before sharing publicly.
+3. Copy the project URL and publishable (or anon) key into config.js. Never use a service-role key.
+4. Upload this folder to a GitHub repository, import it in Vercel, select Other framework, no build command, root output directory. Request project name jake-ethan-bingo. Use the actual assigned URL in Supabase authentication settings.
+5. Open the URL, choose Master email login and follow the email link. Open another browser/private window and Join as player. Get free cards, start the round, then draw or enable auto call. Test simultaneous winners, reconnect and reset.
+
+Demo limitations: 15 sorted numbers per card, not the earlier 3x9 ticket layout. No payment, prize, printing, persistent round history UI or offline multiplayer. Server serializes draws and issuance using a row lock; randomness is PostgreSQL random(), not certified gaming randomness. Polls every three seconds; cards cached during draw. Browser voice varies and auto calling requires master page open. No public deployment or live Supabase/browser testing has been performed. CDN dependency requires internet. Do not use for paid gaming. Old cards remain in database after reset; clean up demo data periodically. Hosting free-tier limits and URL availability must be checked. For master email delivery to an external address, configure SMTP if required by Supabase. No passwords or secret keys included.
